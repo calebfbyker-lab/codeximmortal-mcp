@@ -20,6 +20,8 @@ import lock_diagnostics
 from delegation_kernel import Kernel
 from test_delegation_fixture import Double, message, request
 
+INSERTION_MARKER='<section><h2>Execution controls</h2>'
+
 
 def wait_for(predicate,timeout=5.0):
     end=time.monotonic()+timeout
@@ -140,8 +142,8 @@ class CompositionTests(unittest.TestCase):
         status,raw=self.http('GET','/');page=raw.decode()
         self.assertEqual(status,200)
         self.assertIn('Delegation fixture',page);self.assertIn('chat-panel',page)
-        self.assertIn('Execution controls',page)
-        self.assertLess(page.index('Delegation fixture'),page.index('Execution controls'))
+        self.assertIn(INSERTION_MARKER,page)
+        self.assertLess(page.index('Delegation fixture'),page.index(INSERTION_MARKER))
     def test_health_requires_console_token_and_reports_worker(self):
         status,body=self.dashboard('Health')
         self.assertEqual(status,200);self.assertEqual(body['result']['worker'],'running')
