@@ -7,6 +7,8 @@ import time
 import uuid
 from datetime import datetime, timezone
 
+STAGES = ('fixture.inspector', 'fixture.planner', 'fixture.reviewer')
+
 
 def stamp():
     return datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
@@ -16,6 +18,7 @@ class Kernel:
     def __init__(self, path, clock=time.time):
         self.clock = clock
         self.lock = threading.RLock()
+        self.last_error = None
         self.db = sqlite3.connect(str(path), check_same_thread=False)
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.execute('PRAGMA synchronous=FULL')
@@ -86,6 +89,19 @@ class Kernel:
                   'parts':[{'mediaType':'application/json','data':json.loads(row[4])}]}]
             return result
 
+    def counts(self):
+        with self.lock:
+            rows=self.db.execute('SELECT state,COUNT(*) FROM tasks GROUP BY state').fetchall()
+        return {state:count for state,count in rows}
+
+    def _execute(self, tid):
+        for stage in STAGES:
+            self.db.execute('INSERT INTO events(task,stage,time) VALUES(?,?,?)',(tid,stage,stamp()))
+        self._state(tid,'COMPLETED',{'synthetic':True,'modelCalls':0,'children':0,
+            'stages':list(STAGES),
+            'finding':'Deterministic fixture completed; no repository was inspected.',
+            'applied':False,'trainingPerformed':False})
+
     def step(self):
         with self.lock,self.db:
             row=self.db.execute("SELECT id,deadline FROM tasks WHERE state='SUBMITTED' ORDER BY rowid LIMIT 1").fetchone()
@@ -94,14 +110,15 @@ class Kernel:
             if self.clock()>=deadline:
                 self._state(tid,'FAILED',{'reason':'deadline before execution'});return True
             self._state(tid,'WORKING')
-        with self.lock,self.db:
-            for stage in ('fixture.inspector','fixture.planner','fixture.reviewer'):
-                self.db.execute('INSERT INTO events(task,stage,time) VALUES(?,?,?)',(tid,stage,stamp()))
-            self._state(tid,'COMPLETED',{'synthetic':True,'modelCalls':0,'children':0,
-                'stages':['fixture.inspector','fixture.planner','fixture.reviewer'],
-                'finding':'Deterministic fixture completed; no repository was inspected.',
-                'applied':False,'trainingPerformed':False})
-            return True
+        try:
+            with self.lock,self.db:
+                self._execute(tid)
+        except Exception as exc:
+            self.last_error=type(exc).__name__
+            with self.lock,self.db:
+                self._state(tid,'FAILED',{'reason':'worker error: '+type(exc).__name__,
+                                          'applied':False,'trainingPerformed':False})
+        return True
 
     def close(self):
         with self.lock: self.db.close()
