@@ -3,8 +3,11 @@ import { join, resolve } from 'node:path';
 
 const DIR_ALLOWLIST = ['src/growth'];
 const FILE_ALLOWLIST = ['docs/growth-runtime.md', 'docs/growth-postgres-verification.md'];
+const TRUNCATED = '\n[truncated]';
 
 export function collectRepoContext(root: string = process.cwd(), budget = 12000): string {
+  const markerBytes = Buffer.byteLength(TRUNCATED);
+  if (!Number.isSafeInteger(budget) || budget < markerBytes) throw Error('invalid_context_budget');
   let base: string;
   try {
     base = resolve(root);
@@ -28,6 +31,10 @@ export function collectRepoContext(root: string = process.cwd(), budget = 12000)
     catch { parts.push('[unavailable]'); }
   }
   const out = parts.join('\n');
-  if (Buffer.byteLength(out) > budget) return out.slice(0, budget) + '\n[truncated]';
-  return out;
+  const bytes = Buffer.from(out, 'utf8');
+  if (bytes.length <= budget) return out;
+  let end = budget - markerBytes;
+  // Do not end inside a UTF-8 code point or allocate replacement characters.
+  while (end > 0 && (bytes[end] & 0xc0) === 0x80) end--;
+  return bytes.subarray(0, end).toString('utf8') + TRUNCATED;
 }
