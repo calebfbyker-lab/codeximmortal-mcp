@@ -1,0 +1,42 @@
+Copyright (c) 2026 Caleb Fedor Byker, doing business as CodexImmortal Agentic War Lab.
+All rights reserved.
+
+PROPRIETARY SOFTWARE - SOURCE AVAILABLE FOR VIEWING ONLY
+
+This repository is made publicly visible so that others can read and evaluate it.
+Public visibility does not grant any license.
+
+1. No license. Except as stated in sections 2 and 3, no right is granted to use,
+   copy, modify, merge, publish, distribute, sublicense, host, sell, or create
+   derivative works of this software or its documentation.
+
+2. Permitted viewing. You may view the source code and documentation, and clone or
+   download a copy solely to read and evaluate it, for non-commercial review.
+   You may not run it in production or offer it as a service.
+
+3. Catalog use. Humans and software agents may read catalog.json, mcp-manifest.json
+   and the published catalog endpoint, and may call the documented MCP endpoint, for
+   the purpose of discovering, comparing, and purchasing CodexImmortal products.
+   This section does not permit copying the catalog into a competing catalog or
+   reselling access to it.
+
+4. Commercial use. Any other commercial use, including internal business use,
+   hosting, resale, or integration into a product or service, requires a separate
+   written agreement with the copyright holder.
+
+5. No trademarks. No right is granted to use the names CodexImmortal or related
+   marks, logos, or product names.
+
+6. Contributions. Unless a separate written agreement says otherwise, any
+   contribution you submit is licensed to the copyright holder on a perpetual,
+   worldwide, irrevocable, royalty-free basis, including the right to sublicense.
+
+7. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER
+   BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE
+   OR ITS USE.
+
+8. Termination. Any breach of this notice ends the permissions in sections 2 and 3.
+
+Licensing inquiries: [contact to be set by the owner]
