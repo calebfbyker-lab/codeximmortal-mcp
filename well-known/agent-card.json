@@ -1,13 +1,22 @@
 {
   "name": "Codex Immortal MCP",
-  "description": "Governed enterprise agentic AI platform surface for CodexImmortal: product catalog, cryptographic attestation verification, threat-hunt scan requests, and governed purchase proposals. All calls are metered, firewalled, and audit-logged.",
-  "url": "https://codeximmortal-mcp.onrender.com/mcp",
+  "description": "CodexImmortal product catalog, attestation verification, defensive threat-hunt scan requests, and governed purchase proposals. Purchase proposals are test mode only; live payments require human authorization.",
   "version": "1.1.0",
-  "protocolVersion": "1.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://codeximmortal-mcp.onrender.com/mcp",
+      "protocolBinding": "MCP",
+      "protocolVersion": "negotiated-at-initialize"
+    }
+  ],
+  "provider": {
+    "organization": "CodexImmortal",
+    "url": "https://codeximmortal.com"
+  },
+  "documentationUrl": "https://github.com/calebfbyker-lab/codeximmortal-mcp",
   "capabilities": {
     "streaming": false,
-    "pushNotifications": false,
-    "stateTransitionHistory": false
+    "pushNotifications": false
   },
   "defaultInputModes": ["application/json"],
   "defaultOutputModes": ["application/json"],
@@ -21,26 +30,20 @@
     {
       "id": "attestation-verify",
       "name": "Attestation Verification",
-      "description": "Verify cryptographic attestation records by ID or content hash, including signature and ledger inclusion proof.",
-      "tags": ["security", "audit", "attestation", "pqc"]
+      "description": "Verify attestation records by ID or content hash.",
+      "tags": ["security", "audit", "attestation"]
     },
     {
       "id": "threat-hunt",
-      "name": "Threat Hunt Scan",
-      "description": "Request defensive threat-hunt scans: supply-chain, insider-threat, and HNDL triage. Read-only by design.",
-      "tags": ["security", "threat-hunting", "defense", "osint"]
+      "name": "Threat Hunt Scan Request",
+      "description": "Request defensive threat-hunt scans: supply-chain, insider-threat, and harvest-now-decrypt-later triage.",
+      "tags": ["security", "threat-hunting", "defense"]
     },
     {
       "id": "purchase",
-      "name": "Governed Purchase",
-      "description": "Prepare purchase proposals for catalog items. Test mode only; live financial execution requires human-gated TGA authorization.",
+      "name": "Governed Purchase Proposal",
+      "description": "Prepare purchase proposals for catalog items. Test mode only; live financial execution requires human-gated authorization.",
       "tags": ["commerce", "payments", "ap2", "x402"]
     }
-  ],
-  "provider": {
-    "organization": "CodexImmortal",
-    "url": "https://codeximmortal.com"
-  },
-  "documentationUrl": "https://github.com/calebfbyker-lab/codeximmortal-mcp",
-  "preferredTransport": "JSONRPC"
+  ]
 }
