@@ -3,6 +3,7 @@ import { ApiError } from "./api.js";
 const PUBLIC_ERRORS: Readonly<Record<string, number>> = {
   invalid_request: 400, invalid_identifier: 400, unknown_service: 400,
   invalid_document_request: 400, duplicate_field_name: 400,
+  invalid_listing_request: 400,
   distinct_snapshots_required: 400, idempotency_key_required: 400,
   unauthorized: 401, payment_required: 402,
   insufficient_scope: 403, delegation_denied: 403,

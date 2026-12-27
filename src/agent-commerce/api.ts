@@ -1,6 +1,7 @@
 import express, { type ErrorRequestHandler } from "express";
 import { createHash, randomUUID } from "node:crypto";
-export type Service = "pricing_snapshot" | "pricing_compare" | "document_extract";
+import { auditListing } from "../agent-services/mcp-listing-audit.js";
+export type Service = "pricing_snapshot" | "pricing_compare" | "document_extract" | "mcp_listing_audit";
 export interface Principal { buyerId: string; clientId: string; scopes: string[] }
 export class ApiError extends Error {
   constructor(public status: number, public code: string, public retryAfter?: number) { super(code); }
@@ -29,12 +30,25 @@ export function identifier(v: unknown): string {
   return v;
 }
 function service(v: unknown): Service {
-  if (v !== "pricing_snapshot" && v !== "pricing_compare" && v !== "document_extract") throw new ApiError(400, "unknown_service");
+  if (v !== "pricing_snapshot" && v !== "pricing_compare" && v !== "document_extract" && v !== "mcp_listing_audit") throw new ApiError(400, "unknown_service");
   return v;
+}
+const MAX_LISTING_DOCUMENT_BYTES = 16384;
+// Inline buyer-supplied listing documents: bounded, plain objects, and parseable as a listing
+// at admission so a malformed request fails before any quote or reservation exists.
+function validateListingAudit(value: unknown): Record<string, unknown> {
+  const v = exact(value, ["serverJson", "manifestJson"]);
+  for (const key of ["serverJson", "manifestJson"]) {
+    const doc = v[key];
+    if (!doc || typeof doc !== "object" || Array.isArray(doc) || Buffer.byteLength(JSON.stringify(doc)) > MAX_LISTING_DOCUMENT_BYTES) throw new ApiError(400, "invalid_listing_request");
+  }
+  try { auditListing(v.serverJson, v.manifestJson, undefined, "1970-01-01T00:00:00.000Z"); } catch { throw new ApiError(400, "invalid_listing_request"); }
+  return { serverJson: v.serverJson, manifestJson: v.manifestJson };
 }
 export function validateInput(s: Service, value: unknown): Record<string, unknown> {
   if (s === "pricing_snapshot") { const v = exact(value, ["sourceId"]); return { sourceId: identifier(v.sourceId) }; }
   if (s === "pricing_compare") { const v = exact(value, ["beforeId", "afterId"]); return { beforeId: identifier(v.beforeId), afterId: identifier(v.afterId) }; }
+  if (s === "mcp_listing_audit") return validateListingAudit(value);
   const v = exact(value, ["documentId", "profile", "fields"]);
   if (v.profile !== "scalar-fields-v1" || !Array.isArray(v.fields) || v.fields.length < 1 || v.fields.length > 100) throw new ApiError(400, "invalid_document_request");
   const fields = v.fields.map(identifier);
@@ -104,7 +118,7 @@ export function createAgentCommerceRouter(d: Dependencies) {
 export async function invokeMcp(d: Dependencies, bearer: string, tool: string, args: unknown, key?: string) {
   if (tool === "codex_service_quote") return invoke(d, bearer, "quote", args);
   if (tool === "codex_job_get" || tool === "codex_result_get") return invoke(d, bearer, tool === "codex_job_get" ? "job" : "result", args);
-  const names: Record<string, Service> = { codex_pricing_snapshot: "pricing_snapshot", codex_pricing_compare: "pricing_compare", codex_document_extract: "document_extract" };
+  const names: Record<string, Service> = { codex_pricing_snapshot: "pricing_snapshot", codex_pricing_compare: "pricing_compare", codex_document_extract: "document_extract", codex_mcp_listing_audit: "mcp_listing_audit" };
   if (!Object.hasOwn(names, tool)) throw new ApiError(400, "unknown_tool");
   return invoke(d, bearer, "submit", { ...exact(args, ["input", "quoteId"]), service: names[tool] }, key);
 }
