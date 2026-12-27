@@ -4,9 +4,11 @@ type Dispatch = (name: string, args: Record<string, unknown>) => Promise<unknown
 const COMMERCE_TOOLS = new Set([
   "codex_service_quote", "codex_job_get", "codex_result_get",
   "codex_pricing_snapshot", "codex_pricing_compare", "codex_document_extract",
+  "codex_mcp_listing_audit",
 ]);
 const SUBMIT_TOOLS = new Set([
   "codex_pricing_snapshot", "codex_pricing_compare", "codex_document_extract",
+  "codex_mcp_listing_audit",
 ]);
 
 // Use raw headers so duplicate Authorization fields cannot be silently collapsed.

@@ -1,7 +1,7 @@
 import type { Pool, PoolClient } from "pg";
 import { randomUUID } from "node:crypto";
 import { ApiError, digest, identifier, validateInput, type Dependencies, type Principal, type Service } from "./api.js";
-const SERVICES = ["pricing_snapshot", "pricing_compare", "document_extract"];
+const SERVICES = ["pricing_snapshot", "pricing_compare", "document_extract", "mcp_listing_audit"];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type Backend = Dependencies["backend"];
 type Submit = Parameters<Dependencies["backend"]["submit"]>[1];
@@ -47,6 +47,8 @@ export class PostgresCommerce implements Backend {
     return validateInput(s,raw);
   }
   private async owned(c: PoolClient, p: Principal, s: Service, v: Record<string,unknown>) {
+    // mcp_listing_audit takes inline documents, so there is no buyer-owned resource to check.
+    if (s === "mcp_listing_audit") return;
     const kind = s === "pricing_snapshot" ? "source" : s === "pricing_compare" ? "snapshot" : "document";
     const ids = s === "pricing_snapshot" ? [v.sourceId] : s === "pricing_compare" ? [v.beforeId,v.afterId] : [v.documentId];
     if (s === "pricing_compare" && v.beforeId === v.afterId) throw new ApiError(400,"distinct_snapshots_required");
