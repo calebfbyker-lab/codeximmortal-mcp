@@ -45,8 +45,13 @@ unless a separately reviewed change explicitly updates them.
 Do not reinterpret an existing storefront payment as standalone MCP wallet funding.
 
 ### New standalone MCP services
-The standalone scope consists of pricing_snapshot, pricing_compare and
- document_extract. The approved architecture uses the deployed MCP/API service,
+The standalone scope consists of nine planned services: pricing_snapshot,
+pricing_compare, attestation_verify, mcp_listing_audit, rfp_signals, funding_signals,
+document_extract, pricing_watch and intent_score. The owner directed this expansion
+and the pilot prices on 2027-01-01. Prices are pilot proposals, not validated launch
+prices, and the services stay planned, unpublished and non-purchasable until the
+section 6 release controls pass. Per-call prices below the payment minimum need a
+prepaid balance or x402; that choice is still open. The approved architecture uses the deployed MCP/API service,
 its own PostgreSQL commerce authority and direct Stripe integration.
 These services must not depend on Base44 or a codeximmortal.com visit for their
 commerce or execution path. Buyer authorization may still use Stripe-hosted UI.
@@ -55,7 +60,7 @@ This is an architectural target, not a claim that all components are implemented
 No existing Base44 buyers, balances, entitlements or jobs are migrated or shared
 without explicit owner approval and a separately verified migration plan.
 Retained Base44 adapters, old specifications and existing storefront integrations
-are not the authority for these three services.
+are not the authority for these services.
 
 ## 4. Repository evidence and decision authority
 
