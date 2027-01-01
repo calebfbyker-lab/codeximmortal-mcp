@@ -1,0 +1,28 @@
+{
+  "catalog_version":"1.3.0-planned",
+  "companion_to":"catalog.json",
+  "note":"Additive listing. catalog.json still governs the existing storefront offers and is unchanged. Everything here is planned or unverified: prices are owner-directed pilot proposals dated 2027-01-01, not validated launch prices, and nothing is purchasable until the REPOSITORY_RULES.md section 6 release controls pass. Ladder prices are as shown on codeximmortal.com; checkout IDs are not yet supplied.",
+  "payment_path":"prepaid_balance_or_x402_undecided",
+  "planned_services":[
+    {"service_id":"pricing_snapshot","tool":"codex_pricing_snapshot","title":"Pricing Snapshot","description":"Pricing page to structured plans with evidence hash.","wave":1,"price":{"unit":"per_capture","amount_usd_micros":50000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"pricing_compare","tool":"codex_pricing_compare","title":"Pricing Compare","description":"Diff between two owned snapshots.","wave":1,"price":{"unit":"per_comparison","amount_usd_micros":20000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"mcp_listing_audit","tool":"codex_mcp_listing_audit","title":"MCP Listing Audit","description":"Audit an agent card, server.json or manifest for drift.","wave":1,"price":{"unit":"per_audit","amount_usd_micros":2000000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"rfp_signals","tool":"codex_rfp_signals","title":"RFP Signals","description":"Federal contract notices matching keywords.","wave":2,"price":{"unit":"per_query","amount_usd_micros":100000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"funding_signals","tool":"codex_funding_signals","title":"Funding Signals","description":"Companies with fresh capital-raise filings.","wave":2,"price":{"unit":"per_query","amount_usd_micros":50000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"document_extract","tool":"codex_document_extract","title":"Document Extract","description":"Named fields from a document with page and evidence references.","wave":2,"price":{"unit":"per_document","amount_usd_micros":250000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"pricing_watch","tool":"codex_pricing_watch","title":"Pricing Watch","description":"Monitor a page and report changes. Prepaid and non-renewing.","wave":3,"price":{"unit":"per_page_month","amount_usd_micros":5000000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED","renewal":"none"},
+    {"service_id":"intent_score","tool":"codex_intent_score","title":"Intent Score","description":"Company-level buying-intent score with reason codes. No personal data.","wave":3,"price":{"unit":"per_score","amount_usd_micros":20000},"price_status":"owner_directed_pilot_proposal","status":"planned","purchasable":false,"certification":"UNCERTIFIED"},
+    {"service_id":"attestation_verify","tool":"codex_attestation_verify","title":"Attestation Verify","description":"Verify an attestation by ID or hash. Already registered in mcp-manifest.json.","wave":1,"price":{"unit":"per_verification","amount_usd_micros_min":0,"amount_usd_micros_max":1000},"price_status":"owner_directed_pilot_proposal","status":"registered_in_manifest","purchasable":false,"certification":"UNCERTIFIED"}
+  ],
+  "planned_agent_products":[
+    {"product_id":"repository-health-report","title":"Repository Health Report","amount_minor":4900,"currency":"USD","basis":"one-time","status":"planned","purchasable":false,"agent_checkout_eligible":false},
+    {"product_id":"website-conversion-audit","title":"Website Conversion Audit","amount_minor":7900,"currency":"USD","basis":"one-time","status":"planned","purchasable":false,"agent_checkout_eligible":false},
+    {"product_id":"documentation-to-agent-pack","title":"Documentation-to-Agent Pack","amount_minor":9900,"currency":"USD","basis":"one-time","status":"planned","purchasable":false,"agent_checkout_eligible":false}
+  ],
+  "storefront_ladder":[
+    {"offer_id":"diagnostic","title":"Agent Readiness Diagnostic","amount_minor":49500,"currency":"USD","basis":"one-time","price_id":null,"checkout_url":null},
+    {"offer_id":"pilot","title":"Private AI Ops Pilot","amount_minor":250000,"currency":"USD","basis":"one-time","price_id":null,"checkout_url":null},
+    {"offer_id":"program","title":"RevenueOS Program","amount_minor":75000,"currency":"USD","basis":"per month","price_id":null,"checkout_url":null},
+    {"offer_id":"retainer","title":"Managed Agent Operations Retainer","amount_minor":50000,"currency":"USD","basis":"per month","price_id":null,"checkout_url":null}
+  ]
+}
