@@ -1,0 +1,34 @@
+{
+ "trained": "2027-01-02",
+ "link_prediction": {
+  "model": "logistic regression (pure python)",
+  "features": [
+   "adamic_adar",
+   "common_neighbors",
+   "jaccard",
+   "tfidf_cosine",
+   "log_pref_attachment",
+   "same_type"
+  ],
+  "holdout_edges": 91,
+  "auc": 0.98,
+  "average_precision": 0.967,
+  "candidates_scored": 182466,
+  "predicted_edges_added": 250,
+  "threshold": 0.55
+ },
+ "evolution_scoring": {
+  "model": "ridge regression to heuristic score",
+  "mae_in_sample": 2.04,
+  "feedback_labels": 0,
+  "feedback_shift": 0.0,
+  "predicted_evolutions_added": 0
+ },
+ "profit_learning": {
+  "report": "profit-ml.json",
+  "mae_vs_heuristic": 0.84,
+  "feedback_labels": 0,
+  "top_pairs": 25
+ },
+ "honesty": "Predicted != verified. AUC/AP are holdout on existing semantic edges, not business outcomes. No sklearn/GNN available; embeddings=TF-IDF."
+}
