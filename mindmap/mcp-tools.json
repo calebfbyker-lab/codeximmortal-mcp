@@ -1,0 +1,151 @@
+{
+ "name": "codeximmortal-mindmap",
+ "version": "1.0.0",
+ "description": "MCP-style tool spec for the CodexImmortal ecosystem mindmap. Implement by wrapping mindmap_agent.Mindmap; each tool returns JSON. Rules: private/internal nodes expose no URL/details; inferred edges labeled inferred_unverified; evolutions proposed_human_gate, never claimed built; conflicts Human Gate only.",
+ "transport_note": "Spec only \u2014 no server running yet. Local agents: use mindmap_agent.py CLI/import. To serve: wrap each tool as an MCP stdio/HTTP handler calling the same-named Mindmap method.",
+ "tools": [
+  {
+   "name": "mindmap_stats",
+   "description": "Node/edge counts, types, relations, orphans, components, top hubs, conflict count.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_search",
+   "description": "Search nodes by label/id/alias/description, ranked by degree.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "query"
+    ],
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "limit": {
+      "type": "integer",
+      "default": 20
+     }
+    }
+   }
+  },
+  {
+   "name": "mindmap_neighbors",
+   "description": "Local graph around a node (id, label, or unique substring) to depth hops.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "ref"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string"
+     },
+     "depth": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+     },
+     "limit": {
+      "type": "integer",
+      "default": 100
+     }
+    }
+   }
+  },
+  {
+   "name": "mindmap_path",
+   "description": "Shortest recorded path between two nodes; no path = structural gap candidate.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "a",
+     "b"
+    ],
+    "properties": {
+     "a": {
+      "type": "string"
+     },
+     "b": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "mindmap_evolutions",
+   "description": "Proposed node-pair evolutions with parents/rationale/buyer/first step. Human Gate, none built.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_conflicts",
+   "description": "Open conflicts awaiting Caleb's Human Gate. Never auto-resolve.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_communities",
+   "description": "Louvain communities with hub, size, top types.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_orphans",
+   "description": "Nodes with no recorded edge \u2014 harvest/connect targets.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_propose_evolution",
+   "description": "Propose scored evolution from parent nodes; Human Gate, dry-run unless write",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_score_evolution",
+   "description": "Score breakdown for an evolution",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_tasks",
+   "description": "Generate Human-Gate task list from evolutions/conflicts",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_gaps",
+   "description": "Low-connection harvest targets",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "mindmap_tours",
+   "description": "Guided tours for humans/agents",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ ]
+}

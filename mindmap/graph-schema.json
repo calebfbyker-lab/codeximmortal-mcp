@@ -1,0 +1,44 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "CodexImmortal Mindmap Graph",
+ "description": "graph.json — agent source of truth. Private repos internal-only. Inferred edges labeled. Evolutions proposed_human_gate. Conflicts Human Gate.",
+ "type": "object",
+ "required": ["nodes", "edges"],
+ "properties": {
+  "version": {"type": "string"},
+  "generated": {"type": "string"},
+  "rules": {"type": "array", "items": {"type": "string"}},
+  "counts": {"type": "object"},
+  "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+  "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+  "conflicts": {"type": "array", "items": {"type": "object",
+    "properties": {"id": {"type": "string"}, "conflict": {"type": "string"}, "resolution": {"const": "Human Gate"}}}}
+ },
+ "$defs": {
+  "node": {"type": "object", "required": ["id", "label", "type", "status"],
+   "properties": {
+    "id": {"type": "string", "description": "Stable id, e.g. CI-001, entity:concept:..., post:instagram:..."},
+    "label": {"type": "string"},
+    "type": {"type": "string", "examples": ["module","product","service","offer","concept","blueprint","system","agent","code","repo","social_post","document","image","video","evolution","layer","platform","mention","backlink_domain"]},
+    "status": {"type": "string", "description": "verified|designed|mentioned|active|provisional|planned|proposed_human_gate|archived... Provisional/Planned = blueprint language only."},
+    "visibility": {"enum": ["public", "internal"], "description": "internal = never publish details/URL"},
+    "description": {"type": "string"}, "url": {"type": ["string","null"]},
+    "date": {"type": ["string","null"]}, "platform": {"type": ["string","null"]},
+    "layer": {"type": ["string","null"]}, "maturity": {"type": ["string","null"], "description": "SPEC|REFERENCE for modules"},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "first_seen": {"type": ["string","null"]}, "last_seen": {"type": ["string","null"]},
+    "parents": {"type": "array", "items": {"type": "string"}, "description": "evolution nodes: parent node ids"},
+    "rationale": {"type": ["string","null"]}, "buyer": {"type": ["string","null"]}, "first_step": {"type": ["string","null"]},
+    "source": {"description": "provenance: file/permalink/harvest/mention counts"}
+   }},
+  "edge": {"type": "object", "required": ["from_", "to", "relation"],
+   "properties": {
+    "from_": {"type": "string"}, "to": {"type": "string"},
+    "relation": {"type": "string", "examples": ["mentioned_in","mentions_offer","mentions_module","part_of","contains","described_in","links_to","inferred_correlation","combines_into"]},
+    "source": {"type": "string", "description": "provenance of the edge"},
+    "status": {"type": "string", "description": "inferred_unverified|proposed_human_gate when applicable"},
+    "inferred": {"type": "boolean"}, "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "rationale": {"type": "string"}
+   }}
+ }
+}
